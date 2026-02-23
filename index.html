@@ -176,8 +176,8 @@ html,body{height:100%;overflow:hidden;background:var(--bg0);color:var(--txt);
 .rps{
   display:flex;align-items:center;gap:8px;
   padding:14px 16px 8px;
-  font-size:.54rem;font-weight:800;letter-spacing:.13em;
-  text-transform:uppercase;color:rgba(255,255,255,.35);
+  font-size:.80rem;font-weight:800;letter-spacing:.13em;
+  text-transform:uppercase;color:#FFFFFF;
 }
 .rps::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.08);}
 .rps:first-child{padding-top:12px;}
@@ -674,8 +674,8 @@ var SMUR=[
    sau:1,usic:0,usc:0,uhcd:1},
 ];
 var HELI=[
-  {id:'d18', name:'Dragon 18 - SDIS 18', hosp:'EC145 / Base Bourges-Avord',     lat:47.058, lng:2.3706,niveau:'SMUR heliporte'},
-  {id:'dn58',name:'Dragon 58 - SDIS 58', hosp:'EC145 / Base Nevers',            lat:46.9980,lng:3.1220,niveau:'SMUR heliporte'},
+  {id:'d18', name:'Héli SMUR - SAMU 36', hosp:'EC145 / Base Bourges-Avord',     lat:46.8128,lng:1.6914,niveau:'SMUR heliporte'},
+  {id:'dn58',name:'Héli SMUR - SAMU 58', hosp:'EC145 / Base Nevers',            lat:46.9980,lng:3.1220,niveau:'SMUR heliporte'},
 ];
 var EXT=[
   // ── Urgences hors departement ───────────────────────────────────────────────────────
@@ -686,36 +686,64 @@ var EXT=[
   {id:'orle', name:'CHR Orleans',         hosp:'SAU Orleans (45)',               lat:47.8843,lng:1.9080,niveau:'Loiret (45)',         rea:1,ped:1,mat:1,matN:'2B',crd:1,sau:1,usic:1,usc:1},
   {id:'bur',  name:'CH de Burgos',        hosp:'SAU Moulins (03)',               lat:46.5648,lng:3.3363,niveau:'Allier (03)',         rea:1,ped:0,mat:1,matN:'2A',crd:0,sau:1,usic:0,usc:0},
   {id:'blois',name:'CH de Blois',         hosp:'SAU Blois (41)',                 lat:47.5862,lng:1.3290,niveau:'Loir-et-Cher (41)',   rea:1,ped:0,mat:0,       crd:0,sau:1,usic:0,usc:1},
-  {id:'guer', name:'CH de La Guerche',    hosp:'SAU La Guerche-sur-Creuse (36)', lat:46.9420,lng:1.0011,niveau:'Indre (36)',          rea:0,ped:0,mat:0,       crd:0,sau:1,usic:0,usc:0},
+  
 ];
 var SDIS=[
   // CIS — Centre d'Incendie et de Secours (professionnels)
-  {name:'CIS Bourges Nord',        lat:47.094, lng:2.394, type:'CIS'},
-  {name:'CIS Bourges Sud',         lat:47.066, lng:2.400, type:'CIS'},
-  {name:'CIS Vierzon',             lat:47.222, lng:2.058, type:'CIS'},
-  {name:'CIS Issoudun',            lat:46.946, lng:2.002, type:'CIS'},
-  {name:'CIS Saint-Amand-Montrond',lat:46.723, lng:2.504, type:'CIS'},
-  {name:'CIS Saint-Doulchard',     lat:47.090, lng:2.360, type:'CIS'},
-  // CPS — Centre de Premiere Secours (mixtes/volontaires)
-  {name:'CPS Aubigny-sur-Nere',    lat:47.494, lng:2.436, type:'CPS'},
-  {name:'CPS Sancerre',            lat:47.333, lng:2.839, type:'CPS'},
-  {name:'CPS Mehun-sur-Yevre',     lat:47.145, lng:2.213, type:'CPS'},
-  {name:'CPS Dun-sur-Auron',       lat:46.894, lng:2.568, type:'CPS'},
-  {name:'CPS Lere',                lat:47.479, lng:2.886, type:'CPS'},
-  {name:'CPS Henrichemont',        lat:47.307, lng:2.523, type:'CPS'},
-  {name:'CPS La Guerche-sur-Creuse',lat:47.092,lng:2.942, type:'CPS'},
-  {name:'CPS Sancoins',            lat:46.824, lng:2.923, type:'CPS'},
-  {name:'CPS Nerondes',            lat:46.998, lng:2.843, type:'CPS'},
-  {name:'CPS Sancergues',          lat:47.184, lng:2.901, type:'CPS'},
-  {name:'CPS Herry',               lat:47.282, lng:2.968, type:'CPS'},
-  {name:'CPS Veaugues',            lat:47.284, lng:2.783, type:'CPS'},
-  {name:'CPS Gracay',              lat:47.144, lng:1.847, type:'CPS'},
-  {name:'CPS Blet',                lat:46.931, lng:2.782, type:'CPS'},
-  {name:'CPS Baugy',               lat:47.081, lng:2.723, type:'CPS'},
-  {name:'CPS Chateauneuf-sur-Cher',lat:46.858, lng:2.322, type:'CPS'},
-  {name:'CPS Lignières',           lat:46.753, lng:2.178, type:'CPS'},
-  {name:'CPS Argent-sur-Sauldre',  lat:47.557, lng:2.443, type:'CPS'},
-  {name:'CPS Bourges Aeroport',    lat:47.059, lng:2.372, type:'CPS'},
+ {name:'CSP Bourges Danjon ',              lat:47.083207,lng:2.355124,type:'CSP'},
+{name:'CSP Bourges Gibjon ',              lat:47.098158 ,lng:2.416614,type:'CSP'},
+  {name:'CS Vierzon',              lat:47.222,lng:2.058,type:'CIS'},
+  {name:'CS Avord',             lat:47.033338 ,lng: 2.644649,type:'CIS'},
+  {name:'CS Saint-Amand-Montrond',lat:46.723,lng:2.504,type:'CIS'},
+  {name:'CS Aubigny-sur-Nere',     lat:47.494,lng:2.436,type:'CPS'},
+{name:'CS Argent/ sauldre',     lat:47.560508728027344,lng:2.4466731548309326,type:'CS'},
+  {name:'CS Sancerre',             lat:47.333,lng:2.839,type:'CPS'},
+  {name:'CS Mehun-sur-Yevre',      lat:47.145,lng:2.213,type:'CPS'},
+  {name:'CS Dun-sur-Auron',        lat:46.894,lng:2.568,type:'CPS'},
+  {name:'CS Lere',                 lat:47.479,lng:2.886,type:'CPS'},
+  {name:'CS Henrichemont',         lat:47.307,lng:2.523,type:'CPS'},
+  {name:'CS La Guerche',           lat:46.953743 ,lng:2.944473,type:'CS'},
+  {name:'CS SANTRANGES',             lat:47.499299 ,lng:2.769076,type:'CPS'},
+  {name:'CS Nerondes',             lat:46.998,lng:2.843,type:'CPS'},
+  {name:'CS Sancergues',           lat:47.184,lng:2.901,type:'CPS'},
+  {name:'CS Herry',                lat:47.282,lng:2.951704,type:'CPS'},
+  {name:'CS Veaugues',             lat:47.284,lng:2.783,type:'CPS'},
+  {name:'CS HERRY',               lat:47.216343 ,lng:1.847,type:'CPS'},
+  {name:'CS BRESO',                 lat:47.123675,lng:2.621551,type:'CS'},
+{name:'CS AIX / RIANS',                 lat: 47.195309,lng:2.577207,type:'CS'},
+{name:'CS BANNEGON',                 lat: 46.796337,lng:2.719446,type:'CS'},
+{name:'CS Baugy',                 lat: 47.082653,lng: 2.730029,type:'CS'},
+{name:'CS Blancafort',                 lat: 47.5348,lng:  2.524345,type:'CS'},
+{name:'CS Blet',                 lat: 46.892318,lng:  2.728878,type:'CS'},
+{name:'CS la chapelle',                 lat: 47.367101,lng:  2.433496,type:'CS'},
+{name:'CS LE CHATELET EN BERRY',                 lat:  46.636988,lng:2.282622,type:'CS'},
+{name:'CS CHARENTON',                 lat:  46.731035,lng: 2.644929,type:'CS'},
+{name:'CS  CHATEAUMEILLANT',                 lat: 46.557854,lng:2.202958,type:'CS'},
+{name:'CS  CHATEAUNEUF',                 lat: 46.858677,lng:2.319896,type:'CS'},
+{name:'CS  CHEZAL',                 lat: 46.831551,lng: 2.113723,type:'CS'},
+{name:'CS CHAROST',                 lat: 46.994887,lng:2.130716,type:'CS'},
+{name:'CS CULAN',                 lat: 46.55172,lng:2.348917,type:'CS'},
+{name:'CS DUN',                 lat: 46.893065,lng:2.569526,type:'CS'},
+{name:'CS GRACAY',                 lat: 47.139792 ,lng:1.841784,type:'CS'},
+{name:'CS JOUET',                 lat: 47.039489 ,lng:2.997995,type:'CS'},
+{name:'CS LEVET',                 lat:  46.928361 ,lng:2.406222,type:'CS'},
+{name:'CS  LIGNIERES',                 lat:46.753367 ,lng:2.171584,type:'CS'},
+{name:'CS  LUNERY',                 lat:46.9358 ,lng:2.270744,type:'CS'},
+{name:'CS  MESSO',                 lat:47.234746 ,lng:2.485838,type:'CS'},
+{name:'CS  NÉRONDE',                 lat:46.997789  ,lng:2.811728,type:'CS'},
+{name:'CS  Neuvy-sur-Barangeon',                 lat:47.312018  ,lng:2.26263,type:'CS'},
+{name:'CS  PLAIMPIED',                 lat:46.994947 ,lng:2.454079,type:'CS'},
+{name:'CS  PREVERANGES',                 lat:46.431702 ,lng:2.254703,type:'CS'},
+{name:'CS  SANCERGUES',                 lat:47.157309 ,lng:2.910114,type:'CS'},
+{name:'CS  SANCOINS',                 lat:46.82825 ,lng:2.920551,type:'CS'},
+{name:'CS  SAULZAIS',                 lat:46.599592 ,lng:2.503059,type:'CS'},
+{name:'CS  SAVIGNY',                 lat:47.445332 ,lng:2.811412,type:'CS'},
+{name:'CS  SENS BEAUJEU',                 lat:47.325952 ,lng:2.708853,type:'CS'},
+{name:'CS  SOLOGNE 18',                 lat:47.563263  ,lng:2.26148,type:'CS'},
+{name:'CS  ST MARTIN',                 lat:47.206394  ,lng:2.421906,type:'CS'},
+{name:'CS VAILLY',                 lat:47.460054 ,lng:2.64162,type:'CS'},
+{name:'CS VEAUGUES',                 lat:47.255263 ,lng:2.761379,type:'CS'},
+
 ];
 var COLORS=['#e74c3c','#e67e22','#f1c40f','#2ecc71','#1abc9c','#3498db','#9b59b6',
   '#e91e8c','#00bcd4','#ff5722','#8bc34a','#ff9800','#cddc39','#f06292','#4dd0e1'];
@@ -882,7 +910,8 @@ function loadFromStorage(){
     var s=localStorage.getItem('samu18_sectors');
     if(s){sectors=JSON.parse(s);sectors.forEach(function(sec){
       sec.communes.forEach(function(c){if(communeMap[c])communeMap[c].sectorId=sec.id;});
-      applySecColor(sec.communes,sec.color,sec.opacity);
+      applySecColor(sec.communes,sec.color
+,sec.opacity);
     });document.getElementById('secBadge').textContent=sectors.length||'';}
   }catch(e){}
   try{
